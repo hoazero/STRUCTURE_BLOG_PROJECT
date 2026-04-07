@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Fullscreen</title>
+    <link rel="stylesheet" href="../css/register.css">
+</head>
+<body>
+    <img src="../assets/images/background.jpg.png" alt="Background" class="background-img">
+
+    <main class="main-content">
+        <section class="left-section">
+            <h1>Welcome to the website</h1>
+            <p>RIKKEI EDUCATION</p>
+        </section>
+
+        <section class="right-section">
+            <div class="form-container" id="registerForm">
+                <div class="input-row">
+                    <div class="group">
+                        <input type="text" id="firstName">
+                        <div class="input-text-err">
+                            <label for="" class="text-data">First name</label>
+                            <span class="error-msg"></span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <input type="text" id="lastName">
+                        <div class="input-text-err">
+                            <label for="" class="text-data">Last name</label>
+                            <span class="error-msg"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-data">
+                    <input type="email" id="emailAddress">
+                    <div class="input-text-err">
+                        <label for="" class="text-data">Email address</label>
+                        <span class="error-msg"></span>
+                    </div>
+                    
+                </div>
+                <div class="input-data">
+                    <input type="password" id="password">
+                    <div class="input-text-err">
+                        <label for="" class="text-data">Password</label>
+                        <span class="error-msg"></span>
+                    </div>
+                    
+                </div>
+                <div class="input-data">
+                    <input type="password" id="confirmPass">
+
+                    <div class="input-text-err">
+                        <label for="" class="text-data">Confirm Password</label>
+                        <span class="error-msg"></span>
+                    </div>
+                </div>
+                
+                
+                <button class="btn-signup" onclick="validateDataUser(event)">Sign up</button>
+                <p class="footer-text">Already have an account? <a href="./login.html">login</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/register.js"></script>
+</body>
+</html>

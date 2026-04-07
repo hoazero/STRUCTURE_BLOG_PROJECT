@@ -1,0 +1,618 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #fff;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logoBlog{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.logoBlog a {
+    text-decoration: none;
+    color: black;
+    font-weight: 300;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    width: 50%;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    height: 100%;
+    width: 90%;
+    font-size: 14px;
+    margin: 8px 16px;
+}
+
+
+.search button {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+}
+
+.signUpIn {
+    display: flex;
+    gap: 10px;
+}
+
+.signUpIn a {
+    text-decoration: none;
+    color: #000;
+}
+
+.btn-signup,
+.btn-signin {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 4px;
+    border-radius: 4px;
+    /* color: ; */
+    padding: 8px;
+}
+
+/*phần ẩn của thanh header*/
+.profileContainer {
+    position: relative;
+    cursor: pointer;
+}
+
+.avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: 55px;
+    width: 280px;
+    background: #fff;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    padding: 15px 0;
+    z-index: 1000;
+    display: none; /* Ẩn mặc định */
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+/* User Info inside dropdown */
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 0 20px 10px;
+}
+
+.user-info img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.user-text .username {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.user-text .email {
+    font-size: 12px;
+    color: #777;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-list li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.menu-list li a:hover {
+    background-color: #f8f9fa;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+/* phần section 1 */
+.blog-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: #1a1a1a;
+}
+
+/* Bố cục chính dùng FLEX thay cho GRID */
+.blog-grid {
+    display: flex;
+    gap: 48px; /* Khoảng cách giữa cột trái và cột phải */
+    align-items: flex-start;
+}
+
+/* Cột bên trái (Bài viết lớn) */
+.post-featured {
+    flex: 1.2; /* Chiếm khoảng 55-60% chiều rộng */
+    display: flex;
+    flex-direction: column;
+}
+
+.post-featured .post-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Cột bên phải (Danh sách bài viết nhỏ) */
+.post-sidebar {
+    flex: 1; /* Chiếm phần còn lại */
+    display: flex;
+    flex-direction: column;
+    gap: 32px; /* Khoảng cách giữa các bài viết nhỏ */
+}
+
+/* Bài viết nằm ngang bên phải */
+.post-horizontal {
+    display: flex;
+    gap: 24px;
+}
+
+.post-image-small {
+    flex: 0 0 240px; /* Cố định chiều rộng của ảnh nhỏ là 240px */
+}
+
+.post-image-small img {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Nội dung bài viết (Chung cho cả 2 bên) */
+.post-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-date {
+    font-size: 14px;
+    color: #6941C6;
+    font-weight: 600;
+}
+
+.post-title {
+    font-size: 24px;
+    color: #1a1a1a;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.post-title-small {
+    font-size: 18px;
+    color: #1a1a1a;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.post-desc, .post-desc-small {
+    font-size: 16px;
+    color: #667085;
+    line-height: 1.5;
+}
+
+.post-desc-small {
+    font-size: 14px;
+}
+
+/* Badge (Nhãn phân loại) */
+.badge {
+    align-self: flex-start; /* Để badge không bị kéo giãn hết chiều ngang */
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.badge.purple { background-color: #F9F5FF; color: #6941C6; }
+.badge.blue { background-color: #F0F9FF; color: #026AA2; }
+.badge.green { background-color: #ECFDF3; color: #027A48; }
+
+/* phần section_2 */
+.news-display-area {
+    padding: 60px 0;
+    background-color: #fff;
+    width: 100%;
+}
+
+.news-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header & Filter */
+.news-filter-header {
+    margin-bottom: 40px;
+}
+
+.news-tabs {
+    border-bottom: 1px solid #EAECF0;
+    margin-bottom: 25px;
+    display: flex;
+    gap: 30px;
+}
+
+.news-tab-item {
+    text-decoration: none;
+    font-size: 18px;
+    padding-bottom: 12px;
+    color: #667085;
+    font-weight: 600;
+}
+
+.news-tab-item.active {
+    color: #6941C6;
+    border-bottom: 2px solid #6941C6;
+}
+
+.news-categories {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.news-categories a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Lưới bài viết FLEXBOX */
+.news-flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin: 10px;
+}
+
+.news-entry {
+    /* Chia 3 cột trên màn hình lớn */
+    flex: 1 1 calc(33.333% - 22px);
+    display: flex;
+    flex-direction: column;
+    min-width: 300px;
+}
+
+.news-entry-media img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.news-entry-body {
+    padding-top: 20px;
+}
+
+.news-entry-date {
+    color: #6941C6;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.news-entry-title-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.news-entry-heading {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.news-entry-heading a {
+    text-decoration: none;
+    color: black;
+}
+
+.news-entry-summary {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Nhãn chuyên mục */
+.news-entry-tag {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    /* width: fit-content; */
+}
+
+.tag-violet { background: #F9F5FF; color: #6941C6; }
+.tag-ocean { background: #F0F9FF; color: #026AA2; }
+.tag-leaf { background: #ECFDF3; color: #027A48; }
+
+/* Phân trang Flexbox */
+.pg-navigation {
+    /* margin-top: 50px;
+    padding-top: 25px; */
+    padding: 142px;
+    border-top: 1px solid #EAECF0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pg-list {
+    display: flex;
+    gap: 5px;
+}
+
+.pg-item {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #667085;
+}
+
+.pg-item.current {
+    background: #F9F5FF;
+    color: #6941C6;
+    font-weight: 600;
+}
+
+.pg-arrow {
+    background: white;
+    border: 1px solid #D0D5DD;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+
+/* phần footer */
+.main-footer {
+    background-color: #fff;
+    padding: 80px 0 40px 0;
+    border-top: 1px solid #f0f0f0; /* Đường kẻ mờ phía trên */
+}
+
+.footer-container {
+    /* max-width: 1200px; */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Bố cục 5 cột dùng Flexbox */
+.footer-grid {
+    display: flex;
+    justify-content:space-between; /* Giãn đều các cột */
+    flex-wrap: wrap; /* Cho phép rớt dòng trên màn hình nhỏ */
+    gap: 30px;
+    margin-bottom: 60px;
+    padding-left: 30px;
+}
+
+/* Định dạng từng cột */
+.footer-col {
+    flex: 1; /* Các cột có độ rộng bằng nhau */
+    min-width: 180px; /* Độ rộng tối thiểu để không quá nén */
+}
+
+/* Cột Logo đặc biệt hơn một chút */
+.footer-logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+/* Tiêu đề các cột */
+.footer-heading {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* Đoạn văn mô tả (Cột About) */
+.footer-text {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    max-width: 260px;
+}
+
+/* Danh sách link */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #444;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* Phần icon mạng xã hội bên dưới */
+.footer-bottom {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 30px;
+    display: flex;
+    justify-content: center; /* Căn giữa các icon theo hình mẫu */
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: #1a1a1a;
+    font-size: 18px;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+    color: #666;
+    transform: translateY(-3px);
+}
+
+/*phần all my posts*/
+
+.add-new-article a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    padding: 0px;
+    color: #0D6EFD;
+    /* margin-bottom: 30px; */
+    margin: 32px 0px;
+    font-size: xx-large;
+}
+
+
+.news-section1 {
+    /* padding: 60px 0; */
+    background-color: #fff;
+    width: 100%;
+}
+
+.news-wrapper1 {
+    width: 100%;
+    /* margin: 0 auto; */
+    /* padding: 0 20px; */
+    padding: 0;
+}
+
+.news-entry1 {
+    flex: 1 1 calc(33.333% - 32px);
+}
+
+.news-entry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-post {
+    font-size: 12px;
+    color: #FF4D4F;
+    text-decoration: none;
+    background-color: #f9f5ff;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 500;
+}
+
+@media (max-width: 992px) {
+    .blog-grid {
+        flex-direction: column;
+    }
+
+    .post-featured, .post-sidebar {
+        width: 100%;
+        flex: none;
+    }
+
+    .post-horizontal {
+        flex-direction: column; /* Trên điện thoại, ảnh nhỏ sẽ nằm trên chữ */
+    }
+
+    .post-image-small {
+        flex: none;
+        width: 100%;
+    }
+
+    .news-entry { flex: 1 1 calc(50% - 16px); }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-text {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .news-entry { flex: 1 1 100%; }
+}

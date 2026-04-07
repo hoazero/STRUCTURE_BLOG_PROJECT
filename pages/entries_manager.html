@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories</title>
+    <link rel="stylesheet" href="../css/entries_manager.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-right">
+            <div class="icon-notification">
+                <i class="fa-regular fa-envelope"></i>
+                <span class="badge">2</span>
+            </div>
+            <i class="fa-regular fa-bell"></i>
+            <img src="../assets/icons/Avatar.png" alt="Admin" class="avatar-header">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="menu">
+                <a href="./user_manager.html" class="menu-item"><i class="fa-solid fa-users"></i> Manage Users</a>
+                <a href="./entries_manager.html" class="menu-item"><i class="fa-solid fa-book"></i> Manage Entries</a>
+                <a href="./article_manager.html" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Manage Article</a>
+                <a href="#" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div class="search-bar-top">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search Article Categories">
+                </div>
+            </div>
+
+            <div class="category-card">
+                <h2 class="main-title">📂 Manage Categories</h2>
+                
+                <div class="category-form">
+                    <label for="cat-name">Category Name:</label>
+                    <div class="input-field">
+                        <input type="text" id="cat-name" placeholder="Enter category name">
+                        <span class="error-msg"></span>
+                    </div>
+                    
+                    <button class="btn-add" id="btn-add" onclick="createCategories(event)">Add Category</button>
+                </div>
+
+                <h3 class="sub-title">📋 Category List</h3>
+                <table class="category-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">#</th>
+                            <th style="width: 30%;">Category Name</th>
+                            <th style="width: 60%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-body">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/entries_manager.js"></script>
+</body>
+</html>

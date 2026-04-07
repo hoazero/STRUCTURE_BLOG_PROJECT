@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+    <header>
+        <div class="logoBlog">
+            <img src="./assets/icons/Chip.png" alt="">
+            <a href="../index.html"><p>RIKKEI_EDU_BLOG</p></a>
+            <!-- <p>RIKKEI_EDU_BLOG</p> -->
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Search for articies" >
+            <button><img src="./assets/icons/Search.png" alt=""></button>
+        </div>
+
+        <div class="iconLogin">
+            <div class="signUpIn" style="display: none";>
+                <a href="./pages/register.html" class="btn-signup">Sign Up</a>
+                <a href="./pages/login.html" class="btn-signin">Sign In</a>
+            </div>
+
+            <div id="profileBlock" class="profileContainer" >
+                <div class="avatar-wrapper" id="avatarToggle">
+                    <img src="./assets/icons/Avatar.png" alt="Avatar" class="avatar-img">
+                </div>
+
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <div class="user-info">
+                        <img src="./assets/icons/Avatar.png" alt="User">
+                        <div class="user-text">
+                            <span class="username">Rikkei</span>
+                            <span class="email">rikkei@gmail.com</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <ul class="menu-list">
+                        <li><a href="#">View profile</a></li>
+                        <li><a href="#">Update profile picture</a></li>
+                        <li><a href="#">Change password</a></li>
+                        <hr>
+                        <li><a href="#" id="btnLogout" class="logout-btn">Log out</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="blog-container">
+        <h2 class="section-title">Recent blog posts</h2>
+
+        <div class="blog-grid">
+            <article class="post-featured">
+                <div class="post-image">
+                    <img src="./assets/images/Image.png" alt="Work space">
+                </div>
+                <div class="post-content">
+                    <span class="post-date">Date: 2025-02-25</span>
+                    <h3 class="post-title">A Productive Day at Work</h3>
+                    <p class="post-desc">Today was a really productive day at work. I managed to finish a report ahead of schedule and received positive feedback from my manager.</p>
+                    <span class="badge purple">Daily Journal</span>
+                </div>
+            </article>
+
+            <div class="post-sidebar">
+                
+                <article class="post-horizontal">
+                    <div class="post-image-small">
+                        <img src="./assets/images/Image (1).png" alt="Interview">
+                    </div>
+                    <div class="post-content">
+                        <span class="post-date">Date: 2025-02-24</span>
+                        <h3 class="post-title-small">My First Job Interview Experience</h3>
+                        <p class="post-desc-small">I had my first job interview today! I was nervous at first, but as the conversation went on, I felt more confident.</p>
+                        <span class="badge blue">Work & Career</span>
+                    </div>
+                </article>
+
+                <article class="post-horizontal">
+                    <div class="post-image-small">
+                        <img src="./assets/images/Image (2).png" alt="Desk setup">
+                    </div>
+                    <div class="post-content">
+                        <span class="post-date">Date: 2025-02-23</span>
+                        <h3 class="post-title-small">Overthinking Everything</h3>
+                        <p class="post-desc-small">Lately, I have been overthinking everything, from small decisions to bigger life choices. I know I should trust myself.</p>
+                        <span class="badge green">Personal Thoughts</span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="news-display-area">
+        <div class="news-wrapper">
+            <div class="news-filter-header">
+                <div class="news-tabs">
+                    <a href="#" class="news-tab-item active">All blog posts</a>
+                    <a href="./pages/allMyPosts.html" class="news-tab-item">All my posts</a>
+                </div>
+                <nav class="news-categories" id="categoryList">
+                    <!-- <a href="#">Daily Journal</a>
+                    <a href="#">Work & Career</a>
+                    <a href="#">Personal Thoughts</a>
+                    <a href="#">Emotions & Feelings</a> -->
+                </nav>
+            </div>
+
+            <div class="news-flex-container" id="postList">
+                <!-- <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata1.png" alt="Thumbnail">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-25</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">A Productive Day at Work</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">Today was a really productive day at work. I managed to finish a report ahead of schedule...</p>
+                        <span class="news-entry-tag tag-violet">Daily Journal</span>
+                    </div>
+                </article>
+
+                <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata2.png" alt="Thumbnail">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-24</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">My First Job Interview</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">I had my first job interview today! I was nervous at first, but as the conversation went on...</p>
+                        <span class="news-entry-tag tag-ocean">Work & Career</span>
+                    </div>
+                </article>
+
+                <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata3.png" alt="Thumbnail">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-23</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">Overthinking Everything</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">Lately, I have been overthinking everything, from small decisions to bigger life choices...</p>
+                        <span class="news-entry-tag tag-leaf">Personal Thoughts</span>
+                    </div>
+                </article>
+
+                <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata4.png" alt="Post 4">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-16</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">How collaboration makes us better designers</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">Collaboration can make our teams stronger, and our individual designs better.</p>
+                        <span class="news-entry-tag tag-ocean">Work & Career</span>
+                    </div>
+                </article>
+
+                <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata5.png" alt="Post 5">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-15</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">Our top 10 Javascript frameworks to use</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">JavaScript frameworks make development easy with extensive features and functionalities.</p>
+                        <span class="news-entry-tag tag-ocean">Work & Career</span>
+                    </div>
+                </article>
+
+                <article class="news-entry">
+                    <div class="news-entry-media">
+                        <img src="./assets/images/Imagedata6.png" alt="Post 6">
+                    </div>
+                    <div class="news-entry-body">
+                        <span class="news-entry-date">Date: 2025-02-05</span>
+                        <div class="news-entry-title-box">
+                            <h3 class="news-entry-heading">Podcast: Creating a better CX Community</h3>
+                            <span class="news-icon-link">↗</span>
+                        </div>
+                        <p class="news-entry-summary">Starting a community doesn't need to be complicated, but how do you get started?</p>
+                        <span class="news-entry-tag tag-violet">Emotions & Feelings</span>
+                    </div>
+                </article> -->
+
+            </div>
+
+            <nav class="pg-navigation">
+                <button class="pg-arrow">← Previous</button>
+                <div class="pg-list">
+                    <span class="pg-item current">1</span>
+                    <span class="pg-item">2</span>
+                    <span class="pg-item">3</span>
+                    <span class="pg-dots">...</span>
+                    <span class="pg-item">10</span>
+                </div>
+                <button class="pg-arrow">Next →</button>
+            </nav>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2 class="footer-logo">MY BLOG</h2>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">About Rareblocks</h4>
+                <p class="footer-text">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Help</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 class="footer-heading">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="./js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+/* --- CSS Chung cho toàn bộ trang --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f9fafb;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Header --- */
+.header {
+    height: 60px;
+    background: #fff;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-notification {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #6172F3;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.avatar-header {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+/* --- Layout chính --- */
+.main-container {
+    display: flex;
+    padding: 30px;
+}
+
+/* --- Sidebar (Thanh bên trái) --- */
+.sidebar {
+    width: 220px;
+    margin-right: 20px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    background: #E0EAFF;
+    color: #444BD3;
+}
+
+.menu-item i {
+    color: #FF7043;
+}
+
+/* .menu-item.active {
+    background: #DDE7FF;
+    border: 1px solid #D0D5DD;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+} */
+
+.article-manager-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.top-content {
+    display: flex;
+}
+
+.top-actions {
+    /* margin-bottom: px; */
+    margin-right: 25%;
+}
+
+.btn-add-article {
+    background-color: #5d5a99;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* --- Bảng dữ liệu --- */
+.article-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.article-table th {
+    text-align: left;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+    font-weight: 700;
+}
+
+.article-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f9f9f9;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.article-img {
+    width: 80px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.content-cell {
+    color: #666;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Trạng thái Badges --- */
+.badge-status {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-status.public {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.badge-status.private {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-select {
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+
+/* --- Nút Sửa/Xóa --- */
+.action-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: 84px;
+}
+
+.btn-edit, .btn-delete {
+    padding: 6px 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+}
+
+.btn-edit {
+    background-color: #4ade80;
+}
+
+.btn-delete {
+    background-color: #f87171;
+}
+
+/* --- Phân trang (Pagination) --- */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.btn-pagi {
+    background: white;
+    border: 1px solid #D0D5DD;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 10px;
+}
+
+.page-numbers span {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.page-numbers span.active {
+    background: #F9F5FF;
+    color: #7F56D9;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 1024px) {
+    .main-container {
+        padding: 20px;
+        flex-direction: column; 
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .menu {
+        flex-direction: row; 
+        overflow-x: auto; 
+        padding-bottom: 10px;
+    }
+
+    .menu-item {
+        white-space: nowrap;
+    }
+
+    .search-box {
+        width: 200px;
+    }
+
+    .article-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .content-header {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%; 
+    }
+
+    .user-table th:nth-child(3), 
+    .user-table td:nth-child(3) {
+        display: none; 
+    }
+
+    .user-info img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .pages {
+        order: -1; 
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .user-table th:nth-child(2), 
+    .user-table td:nth-child(2) {
+        display: none; 
+    }
+    
+    .btn-prev, .btn-next {
+        width: 100%;
+        text-align: center;
+    }
+}

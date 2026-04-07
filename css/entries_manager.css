@@ -1,0 +1,308 @@
+/* --- Các phần dùng chung (Header, Sidebar) giữ nguyên từ code trước --- */
+* { margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+body { 
+    background-color: #f4f7f9; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header {
+    height: 60px; 
+    background: #fff; 
+    display: flex; 
+    justify-content: flex-end;
+    align-items: center; 
+    padding: 0 40px; 
+    border-bottom: 1px solid #eaecf0;
+}
+.header-right { 
+    display: flex; 
+    align-items: 
+    center; gap: 20px; 
+}
+
+.icon-notification {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #6172F3;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.avatar-header { 
+    width: 35px; 
+    height: 35px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+}
+
+.main-container { 
+    display: flex; 
+    padding: 40px; 
+}
+
+.sidebar { 
+    width: 220px; 
+    margin-right: 30px; 
+}
+
+.menu { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.menu-item {
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    background: #E0EAFF;
+    color: #444BD3;
+}
+.menu-item i { 
+    color: #FF7043; 
+} 
+
+/* .menu-item.active { 
+    background: #DDE7FF; 
+    border: 1px solid #D0D5DD; 
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
+} */
+
+.content { 
+    flex: 1; 
+}
+
+.search-bar-top {
+    display: flex; 
+    justify-content: center; 
+    margin-bottom: 30px;
+}
+
+.search-box {
+    position: relative; 
+    width: 450px;
+}
+
+.search-box i {
+    position: absolute; 
+    left: 15px; top: 50%; 
+    transform: translateY(-50%); 
+    color: #667085;
+}
+
+.search-box input {
+    width: 100%; 
+    padding: 12px 12px 12px 45px; 
+    border: 1px solid #eee;
+    border-radius: 4px; 
+    outline: none; 
+    background: #fff; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.category-card {
+    background: #fff; 
+    border-radius: 8px; 
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.main-title {
+    text-align: center; 
+    font-size: 22px; 
+    margin-bottom: 25px; 
+    color: #101828;
+}
+
+.category-form {
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    margin-bottom: 30px;
+}
+
+.category-form label { 
+    font-weight: 500; 
+    font-size: 14px; 
+}
+
+.category-form input {
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    outline: none;
+}
+
+.btn-add {
+    background-color: #28a745; /* Màu xanh lá như trong hình */
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    border-radius: 4px;
+    cursor: pointer; 
+    font-weight: 600; 
+    transition: 0.3s;
+}
+
+.btn-add:hover { 
+    background-color: #218838; 
+}
+
+.sub-title {
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+}
+
+.category-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px;
+}
+
+.category-table th {
+    background-color: #f2f2f2; /* Màu xám nhạt như hình */
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+    font-size: 14px;
+}
+
+.category-table td {
+    border: 1px solid #ddd; 
+    padding: 12px;
+}
+
+.btn-edit,
+.btn-del {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    color: #6941C6; 
+    background-color: #f9f5ff;
+}
+
+.btn-del {
+    color: #53B1FD; 
+    background-color: #eff8ff;
+}
+
+/*phần hiển thị lỗi*/
+.input-field.error input {
+    border: 2px solid #ff4d4d;
+}
+
+.error-msg {
+    color: #ff4d4d;
+    font-size: 12px;
+    min-height: 16px;
+    margin-top: 4px;
+    display: block;
+}
+
+@media screen and (max-width: 1024px) {
+    .main-container {
+        padding: 20px;
+        flex-direction: column; 
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .menu {
+        flex-direction: row; 
+        overflow-x: auto; 
+        padding-bottom: 10px;
+    }
+
+    .menu-item {
+        white-space: nowrap;
+    }
+
+    .search-box {
+        width: 200px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+        padding: 0 15px;
+    }
+
+    .content {
+        padding: 15px;
+    }
+
+    .main-container { 
+        flex-direction: column; 
+    }
+    .sidebar { 
+        width: 100%; 
+        margin-bottom: 20px; 
+    }
+
+    .content-header {
+        flex-direction: column; 
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%; 
+    }
+
+    .user-table th:nth-child(3), 
+    .user-table td:nth-child(3) {
+        display: none; 
+    }
+
+    .user-info img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .pages {
+        order: -1; 
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .user-table th:nth-child(2), 
+    .user-table td:nth-child(2) {
+        display: none; 
+    }
+    
+    .btn-prev, .btn-next {
+        width: 100%;
+        text-align: center;
+    }
+}

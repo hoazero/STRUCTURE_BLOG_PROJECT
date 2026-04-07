@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <main class="content-area">
+            <div class="image-section">
+                <img src="../assets/images/draw2.webp.png" alt="illustration">
+            </div>
+
+            <section class="form-container">
+                <div class="social-signin">
+                    <span class="label-text">Sign in with</span>
+                    <div class="social-btns">
+                        <a href="#" class="btn-icon"><img src="../assets/icons/fb.png" alt="FB" class="png-icon"></a>
+                        <a href="#" class="btn-icon"><img src="../assets/icons/2.png" alt="TW" class="png-icon"></a>
+                        <a href="#" class="btn-icon"><img src="../assets/icons/3.png" alt="IN" class="png-icon"></a>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>Or</span>
+                </div>
+
+                <div class="input-field">
+                    <input id="loginEmail" type="email" placeholder="Enter a valid email address">
+                    <p class="field-label">Email address</p>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="input-field">
+                    <input id="loginPassword" type="password" placeholder="Enter password">
+                    <p class="field-label">Password</p>
+                    <span class="error-msg"></span>
+                </div>
+
+                <button class="btn-main-login" onclick="handleLogin(event)">Login</button>
+
+                <p class="footer-text">Don't have an account? <a href="./register.html" class="red-link">Register</a></p>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <p>Copyright © 2025. All rights reserved.</p>
+            <div class="footer-socials">
+                <a href="#"><img src="../assets/icons/fb.png" alt="FB" class="footer-png-icon"></a>
+                <a href="#"><img src="../assets/icons/2.png" alt="TW" class="footer-png-icon"></a>
+                <a href="#"><img src="../assets/icons/Link.png" alt="GG" class="footer-png-icon"></a>
+                <a href="#"><img src="../assets/icons/3.png" alt="IN" class="footer-png-icon"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+
+</html>

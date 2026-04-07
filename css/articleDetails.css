@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #e0e0e0; 
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- PHẦN ẢNH BÌA MỚI THÊM VÀO --- */
+.container > img {
+    width: 100%;            
+    height: 250px;          
+    object-fit: cover;      
+    border-radius: 8px 8px 0 0; 
+    display: block;         
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    padding-top: 0; 
+    overflow: hidden; 
+}
+
+.card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 0 0 8px 8px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-top: -1px; /* Mẹo nhỏ để ảnh và card dính liền nhau, không bị hở 1px */
+}
+
+/* Back button */
+.back-btn {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* Bố cục Timeline */
+.article-wrapper {
+    display: flex;
+    gap: 15px; 
+    margin-top: 20px;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatar {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.main-avatar {
+    width: 45px; 
+    height: 45px;
+}
+
+.line {
+    width: 1px;
+    background-color: #eee;
+    flex-grow: 1; 
+    margin-top: 10px;
+}
+
+.content-side {
+    flex-grow: 1;
+}
+
+.article-box {
+    background-color: #f8f9fa; 
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+}
+
+.article-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 18px;
+}
+
+.article-text {
+    line-height: 1.7;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.meta-info {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #007bff; 
+    display: flex;
+    gap: 20px;
+    font-weight: 600;
+}
+
+.view-comments {
+    color: #28a745; 
+    font-size: 13px;
+    font-weight: bold;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.comment-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.sub-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.comment-box {
+    background-color: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #555;
+    border: 1px solid #f0f0f0; 
+}
+
+.meta-info.small {
+    margin-top: 8px;
+    font-size: 11px;
+}

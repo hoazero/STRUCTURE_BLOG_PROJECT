@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Article - Full Width</title>
+    <link rel="stylesheet" href="../css/addarticle.css">
+</head>
+<body>
+
+    <div class="top-label">desktop</div>
+
+    <div class="wrapper">
+        <div class="header-row">
+            <h2 class="form-title">📝 Add New Article</h2>
+            <div class="close-btn">
+                <a href="./allMyPosts.html"><img src="../assets/icons/backIcon.png" alt=""></a>
+                
+            </div>
+        </div>
+
+        <form id="articleForm">
+            <div class="field">
+                <label>Title:</label>
+                <input type="text" id="title" class="input-white">
+                <span class="error"></span>
+            </div>
+
+            <div class="field">
+                <label>Article Categories:</label>
+                <select id="entriesSelect" class="input-gray"></select>
+                <span class="error"></span>
+            </div>
+
+            <div class="field">
+                <label>Mood:</label>
+                <select id="mood" class="input-gray">
+                    <option value="">-- Chọn cảm xúc --</option>
+                    <option value="Happy">😊 Vui vẻ</option>
+                    <option value="Sad">😢 Buồn</option>
+                    <option value="Excited">🔥 Hào hứng</option>
+                    <option value="Angry">😡 Tức giận</option>
+                    <option value="Relaxed">😌 Thư giãn</option>
+                    <option value="Stressed">😫 Căng thẳng</option>
+                </select>
+                <span class="error"></span>
+            </div>
+
+            <div class="field">
+                <label>Content:</label>
+                <textarea id="content" rows="6" class="input-white"></textarea>
+                <span class="error"></span>
+            </div>
+
+            <div class="status-container">
+                <span class="status-label">Status</span>
+                <label class="radio-item">
+                    <input type="radio" name="status" value="public" checked> public
+                </label>
+                <label class="radio-item">
+                    <input type="radio" name="status" value="private"> private
+                </label>
+            </div>
+
+            <div class="upload-area">
+                <div class="upload-icon">☁️</div>
+                <p>Browse and chose the files you want to upload from your computer</p>
+                <input type="file" id="image">
+            </div>
+
+            <button id="submitBtn" type="submit" class="add-button">Add</button>
+        </form>
+    </div>
+    <script src="../js/addarticle.js"></script>
+</body>
+</html>

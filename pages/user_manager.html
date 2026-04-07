@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users Interface</title>
+    <link rel="stylesheet" href="../css/user_manager.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-right">
+            <div class="icon-notification">
+                <i class="fa-regular fa-envelope"></i>
+                <span class="badge">2</span>
+            </div>
+            <i class="fa-regular fa-bell"></i>
+            <img src="../assets/icons/Avatar.png" alt="Admin" class="avatar-header">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="menu">
+                <a href="./user_manager.html" class="menu-item"><i class="fa-solid fa-users"></i> Manage Users</a>
+                <a href="./entries_manager.html" class="menu-item"><i class="fa-solid fa-book"></i> Manage Entries</a>
+                <a href="./article_manager.html" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Manage Article</a>
+                <a href="#" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div class="content-header">
+                <div class="title-group">
+                    <h1>Team members <span class="user-count" id="userCount">100 users</span></h1>
+                </div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search user">
+                </div>
+            </div>
+
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Name <i class="fa-solid fa-arrow-down-a-z"></i></th>
+                        <th>Status <i class="fa-solid fa-arrow-down"></i></th>
+                        <th>Email address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <button class="btn-prev"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                <div class="pages">
+                    <span class="active">1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>...</span>
+                    <span>8</span>
+                    <span>9</span>
+                    <span>10</span>
+                </div>
+                <button class="btn-next">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/user_manager.js"></script>
+</body>
+</html>

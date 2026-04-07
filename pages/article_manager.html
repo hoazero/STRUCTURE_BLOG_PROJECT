@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bài viết</title>
+    <link rel="stylesheet" href="../css/article_manager.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-right">
+            <div class="icon-notification">
+                <i class="fa-regular fa-envelope"></i>
+                <span class="badge">2</span>
+            </div>
+            <i class="fa-regular fa-bell"></i>
+            <img src="../assets/icons/Avatar.png" alt="Admin" class="avatar-header">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav class="menu">
+                <a href="./user_manager.html" class="menu-item"><i class="fa-solid fa-users"></i> Manage Users</a>
+                <a href="./entries_manager.html" class="menu-item"><i class="fa-solid fa-book"></i> Manage Entries</a>
+                <a href="./article_manager.html" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Manage Article</a>
+                <a href="./register.html" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div class="article-manager-card">
+
+                <div class="top-content">
+                    <div class="top-actions">
+                        <a href="./addarticle.html">
+                            <button class="btn-add-article">Thêm mới bài viết</button>
+                        </a>
+                    </div>
+                    
+                    <div class="top-title">
+                        <h1 class="page-title">Quản lý bài viết</h1>
+                    </div>
+                </div>
+
+                <table class="article-table">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Tiêu đề</th>
+                            <th>Chủ đề</th>
+                            <th>Nội dung</th>
+                            <th>Trạng thái</th>
+                            <th>Chỉnh sửa trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-input">
+                        
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button id="prevBtn" class="btn-pagi"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <div class="page-numbers">
+                        <span class="active">1</span>
+                        <span>2</span>
+                        <span>3</span>
+                        <span>...</span>
+                        <span>8</span>
+                        <span>9</span>
+                        <span>10</span>
+                    </div>
+                    <button id="nextBtn" class="btn-pagi">Next <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/article_manager.js"></script>
+</body>
+</html>
+
