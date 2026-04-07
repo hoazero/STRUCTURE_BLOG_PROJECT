@@ -2,33 +2,119 @@ function menuAvatar() {
     const avatarToggle = document.getElementById('avatarToggle');
     const dropdownMenu = document.getElementById('dropdownMenu');
 
-    // 1. Khi click vào avatar: Hiện hoặc Ẩn menu
+    if (!avatarToggle || !dropdownMenu) return;
+
     avatarToggle.addEventListener('click', function (event) {
-        event.stopPropagation(); // Ngăn sự kiện click lan ra ngoài
+        event.stopPropagation();
         dropdownMenu.classList.toggle('show');
     });
 
-    // 2. Khi click vào bất kỳ đâu ngoài menu: Tự động đóng menu
     window.addEventListener('click', function (event) {
-        if (!dropdownMenu.contains(event.target) && !avatarToggle.contains(event.target)) {
+        if (!event.target.closest('#profileBlock')) {
             dropdownMenu.classList.remove('show');
         }
     });
 }
 
+function logout() {
+    const btnLogout = document.getElementById('btnLogout');
+
+    if (!btnLogout) return;
+
+    btnLogout.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        localStorage.removeItem("currentUser");
+
+        showToast("Đăng xuất thành công!");
+
+        setTimeout(() => {
+            window.location.href = "../pages/login.html";
+        }, 1500);
+    });
+}
+
+function changePassword() {
+    const btnOpen = document.getElementById("openChangePassword");
+    const box = document.getElementById("changePasswordBox");
+    const btnSubmit = document.getElementById("btnChangePassword");
+
+    if (!btnOpen || !box) return;
+
+    btnOpen.addEventListener("click", function (e) {
+        e.preventDefault();
+        box.style.display = "block";
+    });
+
+    btnSubmit.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        const oldPass = document.getElementById("oldPassword").value;
+        const newPass = document.getElementById("newPassword").value;
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+        let user = users.find(u => u.id === currentUser.id);
+
+        if (!user) return;
+
+        if (user.password !== oldPass) {
+            showToast("Mật khẩu cũ không đúng!");
+            return;
+        }
+
+        if (newPass.length < 6) {
+            showToast("Mật khẩu mới phải >= 6 ký tự!");
+            return;
+        }
+
+        user.password = newPass;
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        showToast("Đổi mật khẩu thành công!");
+
+        box.style.display = "none";
+        document.getElementById("oldPassword").value = "";
+        document.getElementById("newPassword").value = "";
+    });
+}
+
+function showToast(message) {
+    const oldToast = document.querySelector(".toast");
+    if (oldToast) oldToast.remove();
+
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.innerText = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("show"), 100);
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 300);
+    }, 1500);
+}
+
 menuAvatar();
+changePassword();
+logout();
 
 const container = document.querySelector(".news-flex-container");
 const pageList = document.querySelector(".pg-list");
 
+const searchInput = document.getElementById("searchInput");
+const btnSearch = document.getElementById("btnSearch");
+
 let articles = JSON.parse(localStorage.getItem("articles")) || [];
 const entries = JSON.parse(localStorage.getItem("entries")) || [];
 
-// 🔥 dữ liệu hiển thị
 let displayArticles = [...articles];
 
-// đảo ngược để bài mới lên đầu
-articles = articles.reverse();
+articles = [...articles].reverse();
 displayArticles = [...articles];
 
 const itemsPerPage = 6;
@@ -100,10 +186,11 @@ function renderCategories() {
 
             a.classList.add("active");
 
-            // 🔥 filter theo entriesId
             displayArticles = articles.filter(article =>
                 article.entriesId === e.id
             );
+
+            if (searchInput) searchInput.value = "";
 
             currentPage = 1;
 
@@ -183,6 +270,7 @@ if (showAllBtn) {
         e.preventDefault();
 
         displayArticles = [...articles];
+        if (searchInput) searchInput.value = "";
         currentPage = 1;
 
         renderPosts();
@@ -231,6 +319,28 @@ document.querySelector(".pg-arrow:last-child").addEventListener("click", () => {
         renderPagination();
     }
 });
+
+function searchArticles() {
+    const keyword = searchInput.value.toLowerCase();
+
+    displayArticles = articles.filter(article =>
+        article.title.toLowerCase().includes(keyword) ||
+        article.content.toLowerCase().includes(keyword)
+    );
+
+    currentPage = 1;
+
+    renderPosts();
+    renderPagination();
+}
+
+if (btnSearch) {
+    btnSearch.addEventListener("click", searchArticles);
+}
+
+if (searchInput) {
+    searchInput.addEventListener("input", searchArticles);
+}
 
 renderPosts();
 renderPagination();

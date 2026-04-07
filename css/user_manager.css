@@ -262,6 +262,31 @@ body {
     font-weight: bold;
 }
 
+/*phần hiển thị thông báo đăng xuất */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #333;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* phần pointer của nút sắp xếp */
+.sort-btn{
+    cursor: pointer;
+}
+
 @media screen and (max-width: 1024px) {
     .main-container {
         padding: 20px;

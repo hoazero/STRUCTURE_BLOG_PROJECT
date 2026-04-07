@@ -26,7 +26,7 @@
                 <a href="./user_manager.html" class="menu-item"><i class="fa-solid fa-users"></i> Manage Users</a>
                 <a href="./entries_manager.html" class="menu-item"><i class="fa-solid fa-book"></i> Manage Entries</a>
                 <a href="./article_manager.html" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Manage Article</a>
-                <a href="#" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+                <a href="#" id="btnLogoutSidebar" class="menu-item logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
             </nav>
         </aside>
 
@@ -37,14 +37,14 @@
                 </div>
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Search user">
+                    <input type="text" id="searchUser" placeholder="Search user">
                 </div>
             </div>
 
             <table class="user-table">
                 <thead>
                     <tr>
-                        <th>Name <i class="fa-solid fa-arrow-down-a-z"></i></th>
+                        <th id="sortName" class="sort-btn">Name <i class="fa-solid fa-arrow-down-a-z"></i></th>
                         <th>Status <i class="fa-solid fa-arrow-down"></i></th>
                         <th>Email address</th>
                         <th>Actions</th>
@@ -57,14 +57,8 @@
 
             <div class="pagination">
                 <button class="btn-prev"><i class="fa-solid fa-arrow-left"></i> Previous</button>
-                <div class="pages">
-                    <span class="active">1</span>
-                    <span>2</span>
-                    <span>3</span>
-                    <span>...</span>
-                    <span>8</span>
-                    <span>9</span>
-                    <span>10</span>
+                <div class="pages" id="pagination">
+                    
                 </div>
                 <button class="btn-next">Next <i class="fa-solid fa-arrow-right"></i></button>
             </div>
