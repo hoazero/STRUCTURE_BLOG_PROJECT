@@ -7,8 +7,7 @@
 body {
     width: 100%;
     min-height: 100vh;
-    /* Tạo hiệu ứng màu tối loang lổ như ảnh */
-    background: radial-gradient(circle at 20% 30%, #1a1a2e 0%, #0f0f1a 100%);
+    
     display: flex;
     justify-content: center;
     align-items: center;

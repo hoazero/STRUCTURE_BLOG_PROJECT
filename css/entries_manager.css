@@ -1,4 +1,3 @@
-/* --- Các phần dùng chung (Header, Sidebar) giữ nguyên từ code trước --- */
 * { margin: 0; 
     padding: 0; 
     box-sizing: border-box; 
@@ -150,7 +149,7 @@ body {
 }
 
 .btn-add {
-    background-color: #28a745; /* Màu xanh lá như trong hình */
+    background-color: #28a745; 
     color: white; 
     border: none; 
     padding: 12px; 
@@ -179,7 +178,7 @@ body {
 }
 
 .category-table th {
-    background-color: #f2f2f2; /* Màu xám nhạt như hình */
+    background-color: #f2f2f2; 
     border: 1px solid #ddd; 
     padding: 12px; 
     text-align: left; 

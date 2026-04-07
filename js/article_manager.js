@@ -99,7 +99,6 @@ function changeStatus(id, value) {
 
 function renderPagination() {
     const totalPages = Math.ceil(articles.length / perPage);
-    // const container = document.querySelector(".page-numbers");
 
     pageNumbers.innerHTML = "";
 

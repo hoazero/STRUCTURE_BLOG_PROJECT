@@ -388,8 +388,6 @@ hr {
 
 /* Phân trang Flexbox */
 .pg-navigation {
-    /* margin-top: 50px;
-    padding-top: 25px; */
     padding: 142px;
     border-top: 1px solid #EAECF0;
     display: flex;
@@ -439,7 +437,6 @@ hr {
 }
 
 .footer-container {
-    /* max-width: 1200px; */
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -447,8 +444,8 @@ hr {
 /* Bố cục 5 cột dùng Flexbox */
 .footer-grid {
     display: flex;
-    justify-content:space-between; /* Giãn đều các cột */
-    flex-wrap: wrap; /* Cho phép rớt dòng trên màn hình nhỏ */
+    justify-content:space-between; 
+    flex-wrap: wrap; 
     gap: 30px;
     margin-bottom: 60px;
     padding-left: 30px;
@@ -457,10 +454,9 @@ hr {
 /* Định dạng từng cột */
 .footer-col {
     flex: 1; /* Các cột có độ rộng bằng nhau */
-    min-width: 180px; /* Độ rộng tối thiểu để không quá nén */
+    min-width: 180px; 
 }
 
-/* Cột Logo đặc biệt hơn một chút */
 .footer-logo {
     font-size: 24px;
     font-weight: 800;
@@ -468,7 +464,6 @@ hr {
     letter-spacing: -0.5px;
 }
 
-/* Tiêu đề các cột */
 .footer-heading {
     font-size: 14px;
     text-transform: uppercase;
@@ -478,7 +473,6 @@ hr {
     font-weight: 700;
 }
 
-/* Đoạn văn mô tả (Cột About) */
 .footer-text {
     font-size: 14px;
     color: #666;
@@ -507,12 +501,11 @@ hr {
     text-decoration: underline;
 }
 
-/* Phần icon mạng xã hội bên dưới */
 .footer-bottom {
     border-top: 1px solid #f0f0f0;
     padding-top: 30px;
     display: flex;
-    justify-content: center; /* Căn giữa các icon theo hình mẫu */
+    justify-content: center; 
 }
 
 .social-icons {
@@ -547,15 +540,12 @@ hr {
 
 
 .news-section1 {
-    /* padding: 60px 0; */
     background-color: #fff;
     width: 100%;
 }
 
 .news-wrapper1 {
     width: 100%;
-    /* margin: 0 auto; */
-    /* padding: 0 20px; */
     padding: 0;
 }
 

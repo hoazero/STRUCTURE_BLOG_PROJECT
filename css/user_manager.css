@@ -92,7 +92,6 @@ body {
     background: #f2f4f7;
 } */
 
-/* Content Area */
 .content {
     flex: 1;
     background: #fff;
@@ -146,7 +145,6 @@ body {
 
 .user-table {
     width: 100%;
-    /* border-collapse: collapse; */
 }
 
 .user-table th {

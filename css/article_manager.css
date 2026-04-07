@@ -1,4 +1,3 @@
-/* --- CSS Chung cho toàn bộ trang --- */
 * {
     margin: 0;
     padding: 0;
@@ -11,7 +10,6 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* --- Header --- */
 .header {
     height: 60px;
     background: #fff;
@@ -49,13 +47,11 @@ body {
     border-radius: 50%;
 }
 
-/* --- Layout chính --- */
 .main-container {
     display: flex;
     padding: 30px;
 }
 
-/* --- Sidebar (Thanh bên trái) --- */
 .sidebar {
     width: 220px;
     margin-right: 20px;
@@ -104,7 +100,6 @@ body {
 }
 
 .top-actions {
-    /* margin-bottom: px; */
     margin-right: 25%;
 }
 
@@ -127,7 +122,6 @@ body {
     color: #333;
 }
 
-/* --- Bảng dữ liệu --- */
 .article-table {
     width: 100%;
     border-collapse: collapse;
@@ -164,7 +158,6 @@ body {
     text-overflow: ellipsis;
 }
 
-/* --- Trạng thái Badges --- */
 .badge-status {
     padding: 4px 10px;
     border-radius: 4px;
@@ -190,8 +183,6 @@ body {
     font-size: 13px;
 }
 
-
-/* --- Nút Sửa/Xóa --- */
 .action-buttons {
     display: flex;
     flex-direction: row;

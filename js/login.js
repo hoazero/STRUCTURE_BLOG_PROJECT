@@ -1,9 +1,3 @@
-// let currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-// if (currentUser) {
-//     window.location.href = "../index.html";
-// }
-
 const users = JSON.parse(localStorage.getItem("users")) || [];
 
 // let admin = [
